@@ -1,0 +1,63 @@
+CONNECTIONS
+
+NODEMCU TO MCP23017
+NodeMCU D2 / GPIO4 (SDA) -> MCP23017 SDA
+NodeMCU D1 / GPIO5 (SCL) -> MCP23017 SCL
+NodeMCU 3V3 -> MCP23017 VDD/VCC
+NodeMCU GND -> MCP23017 GND/VSS
+MCP23017 A0 -> GND
+MCP23017 A1 -> GND
+MCP23017 A2 -> GND
+MCP23017 RESET -> 3V3
+
+IR SENSORS TO MCP23017
+All sensor VCC pins -> 3V3 (only if the sensor modules support 3.3 V)
+All sensor GND pins -> common GND
+Lane 1 sensor OUT -> MCP23017 GPA0
+Lane 2 sensor OUT -> MCP23017 GPA1
+Lane 3 sensor OUT -> MCP23017 GPA2
+Lane 4 sensor OUT -> MCP23017 GPA3
+
+MCP23017 TO ULN2803A DRIVER INPUTS
+MCP23017 GPA4 -> U1 IN1
+MCP23017 GPA5 -> U1 IN2
+MCP23017 GPA6 -> U1 IN3
+MCP23017 GPA7 -> U1 IN4
+MCP23017 GPB0 -> U1 IN5
+MCP23017 GPB1 -> U1 IN6
+MCP23017 GPB2 -> U1 IN7
+MCP23017 GPB3 -> U1 IN8
+MCP23017 GPB4 -> U2 IN1
+MCP23017 GPB5 -> U2 IN2
+MCP23017 GPB6 -> U2 IN3
+MCP23017 GPB7 -> U2 IN4
+
+Connect one 10 kOhm pull-down resistor from each MCP23017 output GPA4-GPA7
+and GPB0-GPB7 to GND.
+
+ULN2803A OUTPUTS TO LEDs
+U1 OUT1 -> Lane 1 red LED cathode
+U1 OUT2 -> Lane 1 yellow LED cathode
+U1 OUT3 -> Lane 1 green LED cathode
+U1 OUT4 -> Lane 2 red LED cathode
+U1 OUT5 -> Lane 2 yellow LED cathode
+U1 OUT6 -> Lane 2 green LED cathode
+U1 OUT7 -> Lane 3 red LED cathode
+U1 OUT8 -> Lane 3 yellow LED cathode
+U2 OUT1 -> Lane 3 green LED cathode
+U2 OUT2 -> Lane 4 red LED cathode
+U2 OUT3 -> Lane 4 yellow LED cathode
+U2 OUT4 -> Lane 4 green LED cathode
+
+LED POWER
+Regulated +5 V -> one 470 Ohm resistor per LED -> LED anode
+Each LED cathode -> its assigned ULN2803A output above
+U1 GND (pin 9) -> common GND
+U2 GND (pin 9) -> common GND
+5 V supply negative -> common GND
+NodeMCU GND, MCP23017 GND, sensor GND, both ULN2803A GND pins,
+and 5 V supply negative -> all connected together
+
+Keep the 5 V positive rail separate from the NodeMCU 3V3 pin.
+If a sensor OUT can exceed 3.3 V, connect it through a level shifter
+or voltage divider before the MCP23017 input.
